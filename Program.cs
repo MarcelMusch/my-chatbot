@@ -1,10 +1,14 @@
 ﻿using OpenAI;
 using OpenAI.Chat;
+using DotNetEnv;
 
 class Program
 {
     static async Task Main()
     {
+        // Load environment variables from .env file
+        Env.Load();
+
         string? apiKey = GetEnvironmentVariable("OPENAI_API_KEY", "ERROR: OPENAI_API_KEY environment variable not set.");
         if (apiKey == null) return;
 
